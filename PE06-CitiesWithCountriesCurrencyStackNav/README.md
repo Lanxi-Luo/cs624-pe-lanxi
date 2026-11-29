@@ -1,14 +1,14 @@
 # Input
 
-The user types a country name and its currency in the AddCountry tab. After that, the user can tap a country in the CountriesNav tab to open the Country screen. There, a currency name and some currency info are typed into the two TextInputs at the bottom. These values are kept in state with useState.
+In the AddCountry tab, the user can type a country name and its currency. In the CountriesNav tab, the user can tap a country to open the Country screen. On the same page, the user can type a currency name and some currency info into the two Text Input Boxes at the bottom.
 
 # Process
 
-When "Add Country" is pressed, a country object with a unique id and an empty currencies array is passed to addCountry() in App.js, and the app goes to CountriesNav. Tapping a country calls navigation.navigate('Country', { country: item }), which pushes the Country screen onto the stack. When "Add Currency" is pressed, addCurrency() in App.js finds the country by its id and adds the new currency to its currencies array. On iOS, a keyboard listener inside useEffect moves the form up above the keyboard.
+When the user is adding a new country by pressing "Add Country", it will pass a country object with a unique id and a currencies array (initially empty) to addCountry() in App.js, and then the app goes to CountriesNav. Tapping a country calls navigation.navigate('Country', { country: item }), which then will push the Country screen onto the navigation stack. When the button named 'Add Currency' is pressed, the function addCurrency() in App.js locates the country by its id and adds the new currency to the country's currencies array. On iOS the keyboard covers the form, so a keyboard listener will need to be used inside useEffect to move the form up above the keyboard.
 
 # Output
 
-The Countries screen lists every country with its currency in grey. The Country screen shows each currency name with its info underneath, or a center message if nothing has been added yet. Both stacks have a blue header with a white title.
+The Countries screen shows a list of all countries and their respective currencies in grey. The Country screen shows a list of all currencies with the respective information underneath each currency name. If no currency has been added yet, it will show a center message saying so. Both stacks have a blue header with a white title.
 
 ## Screenshots
 
